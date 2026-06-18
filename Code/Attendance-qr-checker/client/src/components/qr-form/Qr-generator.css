@@ -1,0 +1,268 @@
+/* ── Wrapper ──────────────────────────────────────────── */
+.qrgen-card {
+  background: #fff;
+  border-radius: 16px;
+  width: 100%;
+  max-width: 420px;
+  padding: 1.75rem;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+}
+
+/* ── Close ────────────────────────────────────────────── */
+.qrgen-card .close-btn {
+  position: absolute;
+  top: 1.25rem;
+  right: 1.25rem;
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  border: 1px solid #e5e7eb;
+  background: #fff;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #666;
+  transition: background 0.15s;
+}
+.qrgen-card .close-btn:hover {
+  background: #f5f5f5;
+}
+.qrgen-card .close-btn i {
+  font-size: 15px;
+}
+
+/* ── Header ───────────────────────────────────────────── */
+.qrgen-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 1.5rem;
+}
+.qrgen-icon {
+  width: 38px;
+  height: 38px;
+  background: #ede9fe;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.qrgen-icon i {
+  font-size: 20px;
+  color: #6366f1;
+}
+.qrgen-title {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #1a1a2e;
+}
+.qrgen-subtitle {
+  font-size: 0.75rem;
+  color: #aaa;
+  margin-top: 2px;
+}
+
+/* ── Form ─────────────────────────────────────────────── */
+.qrgen-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.qrgen-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.qrgen-field label {
+  font-size: 11px;
+  font-weight: 600;
+  color: #666;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+.qrgen-field input {
+  padding: 9px 11px;
+  border: 1.5px solid #e5e7eb;
+  border-radius: 8px;
+  font-size: 13.5px;
+  font-family: inherit;
+  color: #1a1a2e;
+  background: #fff;
+  transition: border-color 0.15s;
+  outline: none;
+}
+.qrgen-field input:focus {
+  border-color: #6366f1;
+}
+.qrgen-field input::placeholder {
+  color: #c4c4c4;
+}
+
+.qrgen-btn {
+  width: 100%;
+  padding: 10px;
+  background: #6366f1;
+  color: #fff;
+  border: none;
+  border-radius: 9px;
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: inherit;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  transition: opacity 0.15s;
+}
+.qrgen-btn i {
+  font-size: 17px;
+}
+.qrgen-btn:hover {
+  opacity: 0.88;
+}
+.qrgen-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* ── QR Preview ───────────────────────────────────────── */
+.qrgen-preview {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  margin-top: 1.25rem;
+  padding: 1.25rem;
+  background: #fafafa;
+  border-radius: 12px;
+  border: 1px dashed #d1d5db;
+  animation: qrFadeIn 0.25s ease;
+}
+
+@keyframes qrFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.qrgen-name-badge {
+  font-size: 13px;
+  font-weight: 600;
+  color: #6366f1;
+  background: #ede9fe;
+  padding: 4px 14px;
+  border-radius: 999px;
+  letter-spacing: 0.01em;
+}
+
+/* QR box — sized to exactly contain the 200px canvas + padding */
+.qrgen-qr-box {
+  width: 220px;
+  height: 220px;
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  padding: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+/* canvas rendered by QRCodeCanvas should never exceed the box */
+.qrgen-qr-box canvas {
+  display: block;
+  max-width: 100%;
+  max-height: 100%;
+}
+
+.qrgen-info {
+  text-align: center;
+}
+.qrgen-info small {
+  font-size: 11px;
+  color: #bbb;
+  word-break: break-all;
+}
+
+/* ── Save button (full width, green) ─────────────────── */
+.qrgen-save-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 10px;
+  background: #22c55e;
+  color: #fff;
+  border: none;
+  border-radius: 9px;
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: inherit;
+  transition: opacity 0.15s;
+}
+.qrgen-save-btn:hover {
+  opacity: 0.88;
+}
+.qrgen-save-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.qrgen-save-btn i {
+  font-size: 16px;
+}
+
+/* ── Download / Reset row ─────────────────────────────── */
+.qrgen-actions {
+  display: flex;
+  gap: 8px;
+  width: 100%;
+}
+.qrgen-dl-btn,
+.qrgen-reset-btn {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 9px;
+  border-radius: 8px;
+  font-size: 12.5px;
+  font-weight: 500;
+  cursor: pointer;
+  font-family: inherit;
+  transition: opacity 0.15s;
+}
+.qrgen-dl-btn {
+  background: #6366f1;
+  color: #fff;
+  border: none;
+}
+.qrgen-reset-btn {
+  background: #fff;
+  color: #6366f1;
+  border: 1.5px solid #6366f1;
+}
+.qrgen-dl-btn i,
+.qrgen-reset-btn i {
+  font-size: 15px;
+}
+.qrgen-dl-btn:hover,
+.qrgen-reset-btn:hover {
+  opacity: 0.85;
+}
